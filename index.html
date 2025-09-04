@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Şifreli PDF Oyunu</title>
+  <style>
+    body { font-family: Arial, sans-serif; display:flex; min-height:100vh; align-items:center; justify-content:center; background:#f7f7f7; }
+    .box { width: 320px; padding: 24px; border: 1px solid #ddd; border-radius: 12px; background:white; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; font-size: 18px; }
+    input, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    button { background:#4caf50; color:white; border:none; cursor:pointer; font-weight:bold; }
+    button:hover { background:#45a049; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Şifreyi gir:</h2>
+    <form onsubmit="return kontrol(event)">
+      <input type="password" id="pass" placeholder="Şifre" autocomplete="off" required />
+      <button type="submit">Gönder</button>
+    </form>
+  </div>
+
+  <script>
+    // Doğru şifre
+    const DOGRU_SIFRE = "DORUK ARDA ÖZSOY";
+
+    function kontrol(e) {
+      e.preventDefault();
+      const girilen = document.getElementById("pass").value;
+      if (girilen === DOGRU_SIFRE) {
+        window.location.href = "DOĞRU SON.pdf";
+      } else {
+        window.location.href = "YANLIŞ SON.pdf";
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
